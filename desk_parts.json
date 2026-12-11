@@ -1,0 +1,81 @@
+{
+  "units": "cm",
+  "_frame": "X = width (left->right), Y = depth (front = 0 -> back), Z = up. Each part's local origin is its min corner.",
+  "_points": "Connection points are in each node's local frame. For a node that is an assembly, its frame is the min corner of that assembly's base part.",
+  "_assumptions": "Feet, runners, dowels and drawer bottoms omitted. Carcass height 69 (70 minus the 1 cm feet) so the interior is 66 and the drawer stack fits; desk is 72 tall. Handle cutouts omitted (plain fronts).",
+  "main": "desk",
+  "base_location": [0, 0, 69],
+  "assemblies": {
+    "drawer_large": {
+      "base": "front",
+      "parts": {
+        "front":  { "dims": [32.6, 1.6, 14.8] },
+        "side_L": { "dims": [1.2, 52, 12] },
+        "side_R": { "dims": [1.2, 52, 12] },
+        "back":   { "dims": [27.6, 1.2, 12] }
+      },
+      "connections": [
+        { "parts": ["front", "side_L"], "points": [[1.3, 1.6, 1.0], [0, 0, 0]] },
+        { "parts": ["front", "side_R"], "points": [[31.3, 1.6, 1.0], [1.2, 0, 0]] },
+        { "parts": ["side_L", "back"],  "points": [[1.2, 50.8, 0], [0, 0, 0]] },
+        { "parts": ["back", "side_R"],  "points": [[27.6, 0, 0], [0, 50.8, 0]] }
+      ]
+    },
+    "drawer_small": {
+      "base": "front",
+      "parts": {
+        "front":  { "dims": [32.6, 1.6, 10] },
+        "side_L": { "dims": [1.2, 52, 8] },
+        "side_R": { "dims": [1.2, 52, 8] },
+        "back":   { "dims": [27.6, 1.2, 8] }
+      },
+      "connections": [
+        { "parts": ["front", "side_L"], "points": [[1.3, 1.6, 1.0], [0, 0, 0]] },
+        { "parts": ["front", "side_R"], "points": [[31.3, 1.6, 1.0], [1.2, 0, 0]] },
+        { "parts": ["side_L", "back"],  "points": [[1.2, 50.8, 0], [0, 0, 0]] },
+        { "parts": ["back", "side_R"],  "points": [[27.6, 0, 0], [0, 50.8, 0]] }
+      ]
+    },
+    "cabinet": {
+      "base": "side_L",
+      "parts": {
+        "side_L": { "dims": [1.5, 58, 69] },
+        "side_R": { "dims": [1.5, 58, 69] },
+        "bottom": { "dims": [33, 57.2, 1.5] },
+        "top":    { "dims": [33, 57.2, 1.5] },
+        "back":   { "dims": [33, 0.8, 66] },
+        "d1": { "assembly": "drawer_large" },
+        "d2": { "assembly": "drawer_large" },
+        "d3": { "assembly": "drawer_large" },
+        "d4": { "assembly": "drawer_small" },
+        "d5": { "assembly": "drawer_small" }
+      },
+      "connections": [
+        { "parts": ["side_L", "bottom"], "points": [[1.5, 0, 0], [0, 0, 0]] },
+        { "parts": ["bottom", "side_R"], "points": [[33, 0, 0], [0, 0, 0]] },
+        { "parts": ["side_L", "top"],    "points": [[1.5, 0, 69], [0, 0, 1.5]] },
+        { "parts": ["top", "side_R"],    "points": [[33, 0, 0], [0, 0, 67.5]] },
+        { "parts": ["bottom", "back"],   "points": [[0, 57.2, 1.5], [0, 0, 0]] },
+        { "parts": ["back", "top"],      "points": [[0, 0, 66], [0, 57.2, 0]] },
+        { "parts": ["bottom", "d1"],     "points": [[0.2, 0, 1.7], [0, 0, 0]] },
+        { "parts": ["d1", "d2"],         "points": [[0, 0, 15.1], [0, 0, 0]] },
+        { "parts": ["d2", "d3"],         "points": [[0, 0, 15.1], [0, 0, 0]] },
+        { "parts": ["d3", "d4"],         "points": [[0, 0, 15.1], [0, 0, 0]] },
+        { "parts": ["d4", "d5"],         "points": [[0, 0, 10.3], [0, 0, 0]] },
+        { "parts": ["d5", "top"],        "points": [[-0.2, 0, 10.2], [0, 0, 0]] }
+      ]
+    },
+    "desk": {
+      "base": "tabletop",
+      "parts": {
+        "tabletop": { "dims": [140, 60, 3] },
+        "cab_L": { "assembly": "cabinet" },
+        "cab_R": { "assembly": "cabinet" }
+      },
+      "connections": [
+        { "parts": ["tabletop", "cab_L"], "points": [[0, 1, 0], [0, 0, 69]] },
+        { "parts": ["tabletop", "cab_R"], "points": [[140, 1, 0], [36, 0, 69]] }
+      ]
+    }
+  }
+}
